@@ -15,3 +15,16 @@ GitHub Actions downloads the archive, verifies its SHA-256, and deploys its cont
 SHA-256: `1ef0271e7f6aba39c7d72536f47de8b7e1d97c34e8b16315b4732d520fd6abbb`
 
 For local execution, extract the archive and serve it over HTTP, for example `python -m http.server 8000 --bind 127.0.0.1`, then visit http://127.0.0.1:8000/.
+
+## iOS support
+
+The launch page (`index.html`) is copied over the archive's stock page during deployment and adds iOS Safari handling for the features that work on Android:
+
+- Detects iPhone, iPad, and iPadOS (which reports as a Mac) and uses the full-screen mobile layout with safe-area (`viewport-fit=cover`) support.
+- Touch input: disables pinch/double-tap zoom, page scroll and rubber-banding, and the long-press menu, and sets `touch-action: none` on the canvas.
+- Audio: resumes the WebAudio context on the first touch, as iOS requires.
+- Saves: persists data to IndexedDB (`autoSyncPersistentDataPath`).
+- Memory: caps the device pixel ratio at 2 to stay within Safari's WebGL limits.
+- Fullscreen: the button is hidden where the Fullscreen API is unavailable (iPhone). Use Share > Add to Home Screen to play fullscreen.
+
+These changes are untested on physical iOS hardware. The roughly 394 MiB download may exceed memory on older iPhones.

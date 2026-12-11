@@ -17,6 +17,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - name: Download verified build
         env:
@@ -27,6 +28,7 @@ jobs:
           mkdir _site
           unzip -q build.zip -d _site
           test -f _site/index.html
+          cp index.html _site/index.html
           test -f _site/Build/HTML5-Verified.wasm
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v4
