@@ -21,7 +21,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Download verified build
         run: |
-          curl --fail --location --retry 3 "https://github.com/doubleuoyt/CasualtiesUnknown-WebGL/releases/download/v12.4.2-webgl/CasualtiesUnknown-WebGL-release.zip" --output build.zip
+          curl --fail --location --retry 3 "https://github.com/doubleduoyt/CasualtiesUnknown-WebGL/releases/download/v12.4.2-webgl/CasualtiesUnknown-WebGL-release.zip" --output build.zip
           echo "1ef0271e7f6aba39c7d72536f47de8b7e1d97c34e8b16315b4732d520fd6abbb  build.zip" | sha256sum --check
           mkdir _site
           unzip -q build.zip -d _site
